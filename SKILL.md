@@ -51,7 +51,7 @@ Run the commands from this skill's folder, or call `scripts/moky.py` by its full
    python3 scripts/moky.py preflight BUILD
    ```
 
-   It checks the entry file, relative paths, size and file-count limits, external requests and sandbox-only APIs. Then play it from a sub-path locally:
+   It checks the entry file, relative paths, size and file-count limits, external requests and sandbox-only APIs. Then play it from a sub-path locally (without a browser: serve it the same way, confirm every file loads with HTTP 200 and the JS parses — `node --input-type=module --check < main.js` for ES modules — and tell the user it still needs a real playtest):
 
    ```bash
    mkdir -p /tmp/moky-check/play && ln -sfn "$(cd BUILD && pwd)" /tmp/moky-check/play/my-game
@@ -64,8 +64,6 @@ Run the commands from this skill's folder, or call `scripts/moky.py` by its full
    python3 scripts/moky.py deploy BUILD --name star-catch --title 接星星 \
        --intro '接住落下的星星，别碰到陨石。' --cat 休闲 --cover cover.png
    ```
-
-   Without a browser, serve it the same way and confirm every file loads (HTTP 200) and the JS parses — and tell the user it still needs a real playtest.
 
 4. Confirm the result with `python3 scripts/moky.py status` (status `live`) before reporting success. Requesting the play URL directly returns HTTP 302 to the sign-in page: players sign in to play, so that is normal, not a failure.
 
