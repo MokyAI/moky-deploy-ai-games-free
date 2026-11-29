@@ -15,3 +15,4 @@ Every API error comes back as JSON with an `error` field (sometimes a `reason` t
 | `no_index_html` | No `index.html` at the zip root | Zip the contents of the build directory, not its parent |
 | `busy` | The previous deploy of this game hasn't finished | Wait, then check `status` |
 | `run_failed` / `health_check_failed` / `nginx_test_failed` / `transfer_failed` / `queue_unavailable` | Platform-side problem | Tell the user to try again later; don't resubmit repeatedly |
+| `bad_response` / cannot connect | Network problem or the site is busy | Wait a moment and retry once; don't loop |
