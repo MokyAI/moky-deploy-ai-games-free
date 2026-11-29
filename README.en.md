@@ -43,7 +43,8 @@ python3 scripts/moky.py status                  # status should be live
 
 ## Rules
 
-- A new game starts **private**: players must sign in to play. After **20 players** (not counting you) it goes to **review**; once approved it goes public on the home page of both Moky sites (China and international).
+- Your game is **live right away** with its own page: share the link and anyone with a Moky account can play.
+- Once **20 players** have played it (not counting you), it's reviewed and **featured in New Releases** on the home page of both Moky sites (China and international).
 - Up to 5 games per account (deploy + link combined).
 
 ## The Moky skill family (build → check → publish → grow)

@@ -67,7 +67,7 @@ Run the commands from this skill's folder, or call `scripts/moky.py` by its full
 
    Without a browser, serve it the same way and confirm every file loads (HTTP 200) and the JS parses — and tell the user it still needs a real playtest.
 
-4. Confirm the result with `python3 scripts/moky.py status` (status `live`) before reporting success. Requesting the play URL directly returns HTTP 302 to the sign-in page: that is normal for a private game, not a failure.
+4. Confirm the result with `python3 scripts/moky.py status` (status `live`) before reporting success. Requesting the play URL directly returns HTTP 302 to the sign-in page: players sign in to play, so that is normal, not a failure.
 
 Fields: name = lowercase letter first, 3–31 chars of `a-z 0-9 -` (same name = update); title 1–30 chars; intro 2–200 chars; category one of 动作 射击 跑酷 治愈 休闲 策略 解谜 竞速; cover PNG/JPG/WebP ≤ 2 MB (portrait 900×1200 or landscape 1280×720). The full Chinese walk-through with raw `curl` calls is in `docs/deploy.md`.
 
@@ -80,7 +80,7 @@ Always tell the user:
 - the play URL `https://clawapps.cn/play/NAME/`;
 - the name, title, intro and category you used, and anything you decided on their behalf;
 - honestly, whether you actually played it in a browser;
-- that the game is private (players sign in to play) until 20 players — the developer's own plays don't count — then it is reviewed and, once approved, goes public on both Moky sites; to update it later, deploy again with the same name.
+- that the game is live now — share the play URL and anyone with a Moky account can play; after 20 players (the developer's own plays don't count) it is reviewed and featured in New Releases (新品推荐) on the home page and, once approved, goes public on both Moky sites; to update it later, deploy again with the same name.
 
 ## If something fails
 
