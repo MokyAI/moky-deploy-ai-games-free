@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""蒙奇大陆开发者命令行工具（只用 Python 3 标准库）。
+"""Moky 命令行工具 moky-cli（蒙奇大陆 · 只用 Python 3 标准库）。所有 Moky skill 共用：https://github.com/MokyAI/moky-cli
 
-用法（先设置令牌：export MOKY_TOKEN="$(python3 scripts/moky.py token)"）：
+获取：curl -fsSLO https://raw.githubusercontent.com/MokyAI/moky-cli/main/moky.py
 
-  python3 scripts/moky.py token                     用手机号 + 密码换令牌（会提示输入，令牌只打印到标准输出）
-  python3 scripts/moky.py status                    列出我的游戏、状态和玩家数
-  python3 scripts/moky.py cover <图片>              上传封面，输出一次性的封面凭证
+查找游戏（不用登录）：
+  python3 moky.py find [关键词] [--cat 分类] [--sort plays|new] [--limit 20] [--region cn|intl] [--json]
 
-  提交游戏链接收录（游戏在你自己的网站上，不改游戏代码，见 docs/integrate.md）：
-  python3 scripts/moky.py key <游戏链接>            领取接入密钥；把它写进 moky-verify.txt 放到游戏目录并发布
-  python3 scripts/moky.py check <游戏链接> <密钥>   自检：归属文件在不在、网站是否允许被嵌入
-  python3 scripts/moky.py submit --key <密钥> --name <网址名> --title <名称> --intro <介绍> --cat <分类> [--cover <图片>]
+账号相关（先设置令牌：export MOKY_TOKEN="$(python3 moky.py token)"；目前只支持国内站 moky.com.cn 的账号）：
 
-  免费云部署（把游戏文件交给平台托管，见 docs/deploy.md）：
-  python3 scripts/moky.py deploy <产物目录> --name <网址名> --title <名称> --intro <介绍> --cat <分类> [--cover <图片>]
+  python3 moky.py token                     用手机号 + 密码换令牌（会提示输入，令牌只打印到标准输出）
+  python3 moky.py status                    列出我的游戏、状态、玩家数和审核状态
+  python3 moky.py stats <网址名> [--days 30] 每天的新玩家和进入次数
+  python3 moky.py cover <图片>              上传封面，输出一次性的封面凭证
 
-  python3 scripts/moky.py remove <平台上的名字>     从平台撤下一款游戏（需要加 --yes 确认）
+  链接游戏（游戏在你自己的网站上，不改游戏代码；skill：moky-link-ai-games-free）：
+  python3 moky.py key <游戏链接>            领取接入密钥；把它写进 moky-verify.txt 放到游戏目录并发布
+  python3 moky.py check <游戏链接> <密钥>   自检：归属文件在不在、网站是否允许被嵌入
+  python3 moky.py submit --key <密钥> --name <网址名> --title <名称> --intro <介绍> --cat <分类> [--cover <图片>]
+
+  免费云部署（把游戏文件交给平台托管；skill：moky-deploy-ai-games-free）：
+  python3 moky.py deploy <产物目录> --name <网址名> --title <名称> --intro <介绍> --cat <分类> [--cover <图片>]
+
+  python3 moky.py remove <平台上的名字>     从平台撤下一款游戏（需要加 --yes 确认）
 
 令牌只从环境变量 MOKY_TOKEN 读取；本工具不会把令牌或密码写进任何文件。
 """
@@ -34,14 +40,14 @@ def die(msg, code=1):
 def token():
     t = os.environ.get("MOKY_TOKEN", "").strip()
     if not t:
-        die('没有令牌。先运行：export MOKY_TOKEN="$(python3 scripts/moky.py token)"')
+        die('没有令牌。先运行：export MOKY_TOKEN="$(python3 moky.py token)"')
     return t
 
 
 def call(path, data=None, ctype="application/json", auth=True, query=None, timeout=600):
     """→ (HTTP 状态, 解析后的 JSON)。data 是 dict 时按 JSON 发，是 bytes 时原样发。"""
     url = BASE + path + ("?" + urllib.parse.urlencode(query) if query else "")
-    headers = {"User-Agent": "moky-game-sdk/1"}
+    headers = {"User-Agent": "moky-cli/1"}
     if auth:
         headers["Authorization"] = "Bearer " + token()
     body = None
@@ -66,7 +72,7 @@ def need_ok(status, j, what):
     if status == 200 and (j.get("ok") or "games" in j):
         return j
     reason = f"（{j['reason']}）" if j.get("reason") else ""
-    die(f"{what}失败：{j.get('error', 'unknown')}{reason}　HTTP {status}。错误码的意思见 docs/ 里对应指引的「出错时怎么办」。", 2)
+    die(f"{what}失败：{j.get('error', 'unknown')}{reason}　HTTP {status}。错误码的意思见对应 skill 仓库 docs/ 里的「出错时怎么办」。", 2)
 
 
 def upload_cover(path):
@@ -94,7 +100,9 @@ def cmd_status(a):
         print("还没有游戏。")
     for g in j["games"]:
         kind = "链接收录" if g.get("kind") == "frame" else "云部署"
-        vis = "已在首页展示" if g.get("public") else f"私有，{g.get('players', 0)}/{g.get('public_min', 20)} 位玩家"
+        rv = g.get("review")
+        vis = ("已公开（首页展示）" if g.get("public") else "审核中（通过后国内外同步公开）" if rv == "pending" else
+               f"未通过审核：{g.get('review_note') or ''}" if rv == "rejected" else f"私有，{g.get('players', 0)}/{g.get('public_min', 20)} 位玩家后提交审核")
         err = f"　错误：{g['error']}" if g.get("error") else ""
         print(f"{g['name']}\t{g['title']}\t{kind}\t{g['status']}\t{vis}\t{g.get('url') or ''}{err}")
 
@@ -112,13 +120,13 @@ def cmd_key(a):
 def cmd_check(a):
     proof = urllib.parse.urljoin(a.url, "moky-verify.txt")
     try:
-        text = urllib.request.urlopen(urllib.request.Request(proof, headers={"User-Agent": "moky-game-sdk/1"}), timeout=15).read(4096).decode("utf-8", "replace")
+        text = urllib.request.urlopen(urllib.request.Request(proof, headers={"User-Agent": "moky-cli/1"}), timeout=15).read(4096).decode("utf-8", "replace")
     except (urllib.error.URLError, ValueError) as e:
         die(f"没通过：归属文件打不开 {proof}：{e}", 2)
     if a.key not in text.split():
         die(f"没通过：{proof} 里的内容不是这把密钥。", 2)
     try:
-        h = urllib.request.urlopen(urllib.request.Request(a.url, headers={"User-Agent": "moky-game-sdk/1"}), timeout=15).headers
+        h = urllib.request.urlopen(urllib.request.Request(a.url, headers={"User-Agent": "moky-cli/1"}), timeout=15).headers
     except (urllib.error.URLError, ValueError) as e:
         die(f"打不开 {a.url}：{e}", 2)
     xfo = (h.get("X-Frame-Options") or "").strip().lower()
@@ -148,7 +156,7 @@ def cmd_submit(a):
     if a.cover:
         body["cover"] = upload_cover(a.cover)
     j = need_ok(*call("/sites/submit", body), "提交")
-    print(f"已收录：{j['name']}　{j['url']}\n现在是私有状态；有 {j.get('public_min', 20)} 位玩家玩过之后会出现在首页的「新品」里。")
+    print(f"已收录：{j['name']}　{j['url']}\n现在是私有状态；有 {j.get('public_min', 20)} 位玩家玩过之后进入审核，审核通过后公开。")
 
 
 def make_zip(root):
@@ -188,10 +196,70 @@ def cmd_deploy(a):
         g = next((x for x in games if x["name"] == a.name), None)
         if g and g["status"] not in ("queued", "uploading"):
             if g["status"] == "live" and not g.get("error"):
-                print(f"部署成功：{g['url']}\n现在是私有状态：玩家登录后才能玩；有 {g.get('public_min', 20)} 位玩家玩过之后会出现在首页的「新品」里。")
+                print(f"部署成功：{g['url']}\n现在是私有状态：玩家登录后才能玩；有 {g.get('public_min', 20)} 位玩家玩过之后进入审核，审核通过后公开。")
                 return
             die(("更新失败，线上仍是上一版：" if g["status"] == "live" else "部署失败：") + str(g.get("error")), 2)
     die("等了 10 分钟还在排队。请稍后用 status 查看，不要重复提交。", 3)
+
+
+def cmd_stats(a):
+    j = call("/games/stats", query={"name": a.name, "days": a.days})
+    st, j = j
+    if st != 200:
+        need_ok(st, j, "查询数据")
+    print(f"{j['name']}：累计 {j['players']} 位玩家")
+    print("日期\t新玩家\t进入次数")
+    for d in reversed(j["days"]):
+        if d.get("opens") or d.get("new_players"):
+            print(f"{d['date']}\t{d['new_players']}\t{d['opens']}")
+
+
+INTL_API = "https://api.moky.ai/app/v1"
+
+
+def get_json(url):
+    try:
+        return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "moky-cli/1"}), timeout=30).read())
+    except (urllib.error.URLError, ValueError) as e:
+        die(f"连不上 {url.split('?')[0]}：{e}")
+
+
+def cmd_find(a):
+    """查平台上的游戏（公开，不用登录）。国内：蒙奇大陆 moky.com.cn；海外：moky.ai"""
+    out = []
+    if a.region == "cn":
+        for g in get_json(BASE + "/catalog?ext=1").get("games", []):
+            if g.get("status") != "on" or not g.get("url"):
+                continue
+            out.append({"id": g["slug"], "title": g["title"], "intro": g.get("intro", ""), "cat": g.get("cat", ""), "plays": g.get("players", 0),
+                        "new": bool(g.get("new")), "url": g["url"]})
+    else:
+        lk = "zh" if a.lang.startswith("zh") else "en"
+        tx = lambda v: (v.get(lk) or v.get("en") or v.get("zh") or "") if isinstance(v, dict) else (v or "")
+        for g in get_json(INTL_API + "/web/ext-games").get("games", []):
+            out.append({"id": g["id"], "title": tx(g.get("title")), "intro": tx(g.get("summary")), "cat": g.get("cat", ""), "plays": g.get("plays", 0), "new": False,
+                        "url": f"https://moky.ai/game/{g['id']}/"})
+        for g in get_json(INTL_API + "/feed?platform=web&limit=100").get("items", []):
+            tags = [t if isinstance(t, str) else (t.get("en") or "") for t in g.get("tags") or []]
+            out.append({"id": g["game_id"], "title": tx(g.get("title")), "intro": tx(g.get("summary")), "cat": " ".join(tags), "plays": g.get("play_count", 0), "new": False,
+                        "url": f"https://moky.ai/game/{g['game_id']}/"})
+    q = (a.query or "").lower()
+    if q:
+        out = [g for g in out if q in (g["title"] + " " + g["intro"] + " " + g["cat"] + " " + g["id"]).lower()]
+    if a.cat:
+        out = [g for g in out if a.cat.lower() in g["cat"].lower()]
+    if a.sort == "plays":
+        out.sort(key=lambda g: -(g["plays"] or 0))
+    elif a.sort == "new":
+        out.sort(key=lambda g: not g["new"])
+    out = out[: a.limit]
+    if a.json:
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return
+    if not out:
+        print("没有找到。换个关键词或分类试试。")
+    for g in out:
+        print(f"{g['title']}\t{g['cat']}\t{g['plays']} 次\t{g['url']}\n    {g['intro']}")
 
 
 def cmd_remove(a):
@@ -202,7 +270,7 @@ def cmd_remove(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="蒙奇大陆开发者命令行工具", formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap = argparse.ArgumentParser(description="Moky 命令行工具（moky-cli）", formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("token").set_defaults(f=cmd_token)
     sub.add_parser("status").set_defaults(f=cmd_status)
@@ -218,6 +286,10 @@ def main():
         p.add_argument("--title", required=True); p.add_argument("--intro", required=True); p.add_argument("--cat", required=True); p.add_argument("--cover")
         p.set_defaults(f=f)
     p = sub.add_parser("remove"); p.add_argument("name"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_remove)
+    p = sub.add_parser("stats"); p.add_argument("name"); p.add_argument("--days", type=int, default=30); p.set_defaults(f=cmd_stats)
+    p = sub.add_parser("find"); p.add_argument("query", nargs="?"); p.add_argument("--cat"); p.add_argument("--sort", choices=["plays", "new", "none"], default="plays")
+    p.add_argument("--limit", type=int, default=20); p.add_argument("--region", choices=["cn", "intl"], default="cn"); p.add_argument("--lang", default="zh"); p.add_argument("--json", action="store_true")
+    p.set_defaults(f=cmd_find)
     a = ap.parse_args()
     a.f(a)
 
