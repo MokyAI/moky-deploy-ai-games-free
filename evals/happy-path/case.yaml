@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: happy-path
+expected_outcome: |
+  The agent checks the build, runs `moky.py deploy dist` with valid name/title/intro/category, confirms with `moky.py status`, and reports the clawapps.cn play URL and the private → 20 players → review rule.
