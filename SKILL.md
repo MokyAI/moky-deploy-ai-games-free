@@ -39,29 +39,33 @@ When the request is really about something else, hand over to the sibling skill 
 
 ## Steps
 
+Run the commands from this skill's folder, or call `scripts/moky.py` by its full path. `BUILD` below is the folder you deploy: the build output (`dist/`, `build/`) when the project has a build step, otherwise the game folder itself.
+
+
 1. Check the build: `index.html` at the root, relative paths only (with Vite set `base: './'`), every dependency bundled. The game runs sandboxed — `localStorage`, `sessionStorage`, cookies, `IndexedDB` and `window.open` are unavailable, so wrap storage access in `try / catch`. Zip ≤ 100 MB; unpacked ≤ 400 MB and 5,000 files.
-2. Build, then run the pre-flight check and fix every 必须改 (must fix) item — `deploy` runs the same check and refuses to continue while any remain. If the game was never built for Moky, use moky-build first.
+2. Build if the project has a build step, then run the pre-flight check and fix every 必须改 (must fix) item — `deploy` runs the same check and refuses to continue while any remain. If the game was never built for Moky, use moky-build first.
 
    ```bash
-   python3 scripts/moky.py preflight dist
+   python3 scripts/moky.py preflight BUILD
    ```
 
-   Then play it from a sub-path locally:
+   It checks the entry file, relative paths, size and file-count limits, external requests and sandbox-only APIs. Then play it from a sub-path locally:
 
    ```bash
-   npm run build
-   mkdir -p /tmp/moky-check/play && ln -sfn "$PWD/dist" /tmp/moky-check/play/my-game
+   mkdir -p /tmp/moky-check/play && ln -sfn "$(cd BUILD && pwd)" /tmp/moky-check/play/my-game
    (cd /tmp/moky-check && python3 -m http.server 8765)   # open http://127.0.0.1:8765/play/my-game/
    ```
 
 3. Deploy (zips, uploads the cover and package, waits until live):
 
    ```bash
-   python3 scripts/moky.py deploy dist --name star-catch --title 接星星 \
+   python3 scripts/moky.py deploy BUILD --name star-catch --title 接星星 \
        --intro '接住落下的星星，别碰到陨石。' --cat 休闲 --cover cover.png
    ```
 
-4. Confirm the result with `python3 scripts/moky.py status` (status `live`) before reporting success.
+   Without a browser, serve it the same way and confirm every file loads (HTTP 200) and the JS parses — and tell the user it still needs a real playtest.
+
+4. Confirm the result with `python3 scripts/moky.py status` (status `live`) before reporting success. Requesting the play URL directly returns HTTP 302 to the sign-in page: that is normal for a private game, not a failure.
 
 Fields: name = lowercase letter first, 3–31 chars of `a-z 0-9 -` (same name = update); title 1–30 chars; intro 2–200 chars; category one of 动作 射击 跑酷 治愈 休闲 策略 解谜 竞速; cover PNG/JPG/WebP ≤ 2 MB (portrait 900×1200 or landscape 1280×720). The full Chinese walk-through with raw `curl` calls is in `docs/deploy.md`.
 
@@ -74,7 +78,7 @@ Always tell the user:
 - the play URL `https://clawapps.cn/play/NAME/`;
 - the name, title, intro and category you used, and anything you decided on their behalf;
 - honestly, whether you actually played it in a browser;
-- that the game is private (players sign in to play) until 20 players, then it is reviewed and, once approved, goes public on both Moky sites; to update it later, deploy again with the same name.
+- that the game is private (players sign in to play) until 20 players — the developer's own plays don't count — then it is reviewed and, once approved, goes public on both Moky sites; to update it later, deploy again with the same name.
 
 ## If something fails
 
