@@ -31,15 +31,22 @@ When the request is really about something else, hand over to the sibling skill 
 
 | The user wants to… | Use |
 |---|---|
+| make a web game (or fix one) so it runs on Moky | moky-build |
 | host a finished game's files on Moky | moky-deploy |
 | plug a game already on their own site into Moky | moky-link |
-| check status, review, stats, update or take down their games | moky-manage |
+| check status, review, stats, reports; update or take down | moky-manage |
 | find games to play | moky-find |
 
 ## Steps
 
 1. Check the build: `index.html` at the root, relative paths only (with Vite set `base: './'`), every dependency bundled. The game runs sandboxed — `localStorage`, `sessionStorage`, cookies, `IndexedDB` and `window.open` are unavailable, so wrap storage access in `try / catch`. Zip ≤ 100 MB; unpacked ≤ 400 MB and 5,000 files.
-2. Build and play it from a sub-path locally:
+2. Build, then run the pre-flight check and fix every 必须改 (must fix) item — `deploy` runs the same check and refuses to continue while any remain. If the game was never built for Moky, use moky-build first.
+
+   ```bash
+   python3 scripts/moky.py preflight dist
+   ```
+
+   Then play it from a sub-path locally:
 
    ```bash
    npm run build
