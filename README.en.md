@@ -1,4 +1,4 @@
-# Moky Games developer repo (moky-game-sdk)
+# Moky Games developer repo (deploy-ai-games4free-skill)
 
 **English** | [中文](README.md)
 
@@ -32,8 +32,8 @@ Pick one. Either way it has to be a **web game** that runs in the browser, and t
 > - Take the path the user named. If they did not say: the game already has a public URL and the user can put files on that site → link a game; otherwise → free cloud deploy.
 > - The two sections below are the complete flow for each path. Before you start, also open the matching full guide: it has response examples for every call, all limits and the error table.
 > - Full guides (same content, use whichever opens):
->   - Link a game: https://github.com/GentosAI/moky-game-sdk/blob/main/docs/integrate.md | https://clawapps.cn/integrate.md
->   - Free cloud deploy: https://github.com/GentosAI/moky-game-sdk/blob/main/docs/deploy.md | https://clawapps.cn/deploy.md
+>   - Link a game: https://github.com/MokyAI/deploy-ai-games4free-skill/blob/main/docs/integrate.md | https://clawapps.cn/integrate.md
+>   - Free cloud deploy: https://github.com/MokyAI/deploy-ai-games4free-skill/blob/main/docs/deploy.md | https://clawapps.cn/deploy.md
 > - If the user is not around to answer: choose the title, description, category and URL name yourself within the rules, finish the job, then tell the user what you used.
 
 ## Before either path
@@ -54,7 +54,7 @@ Prefer that the user runs this command (or `python3 scripts/moky.py token`) and 
 
 **3. Game details and cover.** Both paths need the same details, see "What you provide when listing" below. Use a real screenshot of the game as the cover.
 
-**4. Tool (optional).** [`scripts/moky.py`](scripts/moky.py) wraps the API calls as commands and needs only the Python 3 standard library. Clone this repository (`git clone https://github.com/GentosAI/moky-game-sdk.git`) to use it; if you would rather not, every step in the full guides has an equivalent `curl` command.
+**4. Tool (optional).** [`scripts/moky.py`](scripts/moky.py) wraps the API calls as commands and needs only the Python 3 standard library. Clone this repository (`git clone https://github.com/MokyAI/deploy-ai-games4free-skill.git`) to use it; if you would rather not, every step in the full guides has an equivalent `curl` command.
 
 ## Path 1: link a game (the game is on your own website)
 

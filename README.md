@@ -1,4 +1,4 @@
-# 蒙奇大陆开发者仓库（moky-game-sdk）
+# 蒙奇大陆开发者仓库（deploy-ai-games4free-skill）
 
 [English](README.en.md) | **中文**
 
@@ -30,8 +30,8 @@
 > - 用户说了哪种方式就走哪条路。没说清时这样判断：游戏已经有公网能打开的地址、并且用户能往那个网站上放文件 → 链接游戏；否则 → 免费云部署。
 > - 下面两节是每条路的完整流程，照着做就能完成。做之前请再打开对应的完整指引：里面有每个接口的返回示例、全部限制和出错对照表。
 > - 完整指引的地址（内容相同，任选一个能打开的）：
->   - 链接游戏：https://github.com/GentosAI/moky-game-sdk/blob/main/docs/integrate.md ｜ https://clawapps.cn/integrate.md
->   - 免费云部署：https://github.com/GentosAI/moky-game-sdk/blob/main/docs/deploy.md ｜ https://clawapps.cn/deploy.md
+>   - 链接游戏：https://github.com/MokyAI/deploy-ai-games4free-skill/blob/main/docs/integrate.md ｜ https://clawapps.cn/integrate.md
+>   - 免费云部署：https://github.com/MokyAI/deploy-ai-games4free-skill/blob/main/docs/deploy.md ｜ https://clawapps.cn/deploy.md
 > - 用户不在场、没法回答问题时：游戏名称、介绍、分类、网址名按要求自己拟定，直接做完，完成后把用到的信息一并告诉用户。
 
 ## 两条路都要先做的事
@@ -52,7 +52,7 @@ export MOKY_TOKEN='clt_…'
 
 **3. 游戏信息和封面。** 两条路要的信息一样，见下面的「上架需要提供的信息」。封面用游戏的真实画面。
 
-**4. 工具（可选）。** [`scripts/moky.py`](scripts/moky.py) 把接口包成了命令，只依赖 Python 3 标准库。克隆本仓库（`git clone https://github.com/GentosAI/moky-game-sdk.git`）即可使用；不想用它，完整指引里每一步都有等价的 `curl` 命令。
+**4. 工具（可选）。** [`scripts/moky.py`](scripts/moky.py) 把接口包成了命令，只依赖 Python 3 标准库。克隆本仓库（`git clone https://github.com/MokyAI/deploy-ai-games4free-skill.git`）即可使用；不想用它，完整指引里每一步都有等价的 `curl` 命令。
 
 ## 方式一：链接游戏（游戏在你自己的网站上）
 
