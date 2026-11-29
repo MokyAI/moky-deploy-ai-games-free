@@ -4,7 +4,7 @@
 
 把你用 AI 做的网页游戏**免费**部署到蒙奇大陆（https://moky.com.cn）：交给平台托管，几秒钟拿到一个能分享的游戏地址 `https://clawapps.cn/play/<网址名>/`，不需要自己的网站和服务器。
 
-> **给 AI 编程助手：** 用户说「以云部署的方式发布到蒙奇大陆」时，按下面的步骤做。用户说的是「链接游戏的方式」（游戏已经在他自己的网站上），请改用 [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free/blob/main/README.md)。完整的接口、限制和出错对照见 [`docs/deploy.md`](docs/deploy.md)。
+> **给 AI 编程助手：** 用户说「以云部署的方式发布到蒙奇大陆」时，按下面的步骤做。用户说的是「链接游戏的方式」（游戏已经在他自己的网站上），请改用 [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free/blob/main/README.md)。完整的接口、限制和出错对照见 [`docs/deploy.md`](docs/deploy.md)。
 
 ## 前提
 
@@ -70,7 +70,7 @@ python3 scripts/moky.py status
 |---|---|
 | [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | 开发：规范、起步模板、发布前自检 |
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | 发布：免费云部署 |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | 发布：免费链接你网站上的游戏 |
+| [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free) | 发布：免费链接你网站上的游戏 |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | 运营：状态、审核、运营报告、更新、下架 |
 | [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | 查找 AI 游戏 |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | 全部技能合集 |

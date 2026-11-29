@@ -33,7 +33,7 @@ When the request is really about something else, hand over to the sibling skill 
 |---|---|---|
 | make a web game (or fix one) so it runs on Moky | moky-build | MokyAI/moky-build-ai-games |
 | host a finished game's files on Moky | moky-deploy | MokyAI/moky-deploy-ai-games-free |
-| plug a game already on their own site into Moky | moky-link | MokyAI/moky-link-ai-games-free |
+| plug a game already on their own site into Moky | moky-release | MokyAI/moky-release-ai-games-free |
 | check status, review, stats, reports; update or take down | moky-manage | MokyAI/moky-manage-my-games |
 | find games to play | moky-find | MokyAI/moky-find-ai-games |
 

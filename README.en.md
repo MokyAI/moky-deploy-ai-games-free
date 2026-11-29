@@ -4,7 +4,7 @@
 
 Deploy the web game you made with AI to Moky (https://moky.com.cn) **for free**: Moky hosts the files and you get a shareable URL `https://clawapps.cn/play/<name>/` in seconds. No website or server of your own needed.
 
-> **For AI coding agents:** when the user asks to publish to 蒙奇大陆 / Moky 「以云部署的方式」 (cloud deploy), follow the steps below. If they said 「链接游戏的方式」 (the game already lives on their own site), use [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free/blob/main/README.en.md) instead. Every API call, limit and error code is in [`docs/deploy.md`](docs/deploy.md) (Chinese).
+> **For AI coding agents:** when the user asks to publish to 蒙奇大陆 / Moky 「以云部署的方式」 (cloud deploy), follow the steps below. If they said 「链接游戏的方式」 (the game already lives on their own site), use [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free/blob/main/README.en.md) instead. Every API call, limit and error code is in [`docs/deploy.md`](docs/deploy.md) (Chinese).
 
 ## Requirements
 
@@ -52,7 +52,7 @@ python3 scripts/moky.py status                  # status should be live
 |---|---|
 | [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | Build: requirements, starter template, pre-flight check |
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Publish: free cloud deploy |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Publish: link a game on your own site, free |
+| [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free) | Publish: link a game on your own site, free |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Grow: status, review, reports, updates, take-down |
 | [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | Every skill in one place |
